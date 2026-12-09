@@ -1,84 +1,39 @@
-# Multilingual Weather Dashboard
+# Weatherwise: bilingual weather dashboard
 
-A weather dashboard showcasing current conditions in Nairobi, Kenya with seamless English and Swahili language support. Built using React and the OpenWeatherMap API.
+A small React and TypeScript dashboard that shows current weather for Nairobi in **English or Swahili**, using the OpenWeatherMap API.
 
-## Features
+**Status:** personal learning project (2024). Small, working, and not maintained as a product.
 
-Multilingual Support: Effortlessly switch between English and Swahili for a localized experience.
+I built it to practise three things: localisation that is a real switch rather than a translation layer bolted on afterwards, fetching and displaying third-party API data, and a responsive layout with a tested sidebar.
 
-Current Weather Data: Displays up-to-date temperature, humidity, and wind speed for Nairobi.
+## What it does
 
-Responsive Design: Provides optimal viewing on desktops, tablets, and mobile devices.
+- Shows current temperature, humidity and wind speed for Nairobi.
+- Switches between English and Swahili at runtime from the header's language button. Language state lives in `src/context/LanguageContext.js` (`toggleLanguage`). Every string comes from `src/locales/en.json` or `src/locales/sw.json`, rendered with `react-intl`.
+- Works on phone, tablet and desktop. The sidebar becomes an overlay on small screens.
 
-## Prerequisites
+## Run it locally
 
-Node.js (version 12.x or later)
-npm (Node Package Manager)
-An API key from OpenWeatherMap (https://openweathermap.org/appid)
+Requirements: Node.js 18+ and a free OpenWeatherMap API key (https://openweathermap.org/appid).
 
-## Installation
-
-Clone the repository:
-
-```
+```bash
 git clone https://github.com/Siffersari/Weatherwise-App.git
 cd Weatherwise-App
-```
-
-Install dependencies:
-
-```
 npm install
+echo "REACT_APP_API_KEY=<your key>" > .env   # .env is git-ignored; never commit a real key
+npm start                                     # http://localhost:3000
 ```
 
-API Key Setup:
+## Tests
 
-```
-Create a .env file in the project's root directory.
-Add the following line, replacing with your actual key:
-REACT_APP_API_KEY=your_openweathermap_api_key_here
-```
-
-## Running the Application
-
-```
-npm start
-```
-
-The dashboard will launch in your browser, typically at http://localhost:3000.
-
-## Testing
-
-```
+```bash
 npm test
 ```
 
-Explanation: Add a section here to describe what your tests cover (e.g., component rendering, language switching functionality, API data fetching).
+`src/components/Layout/Sidebar/Sidebar.test.jsx` covers the sidebar's behaviour: it starts closed, opens and closes from the menu button, closes from the overlay and from the close button, locks page scroll while open, and releases the lock on unmount.
 
-## Using the Dashboard
+`src/App.test.tsx` is still the Create React App default test, which looks for a "learn react" link this app doesn't render.
 
-Language Toggle: Use the provided language toggle (e.g., a button or dropdown) to switch between English and Swahili.
+## Stack
 
-Weather Display: Current temperature, humidity, and wind speed for Nairobi will be prominently displayed. Consider adding a weather icon for visual representation.
-
-## Contributing
-
-We welcome contributions! Here's how:
-
-Fork the repository.
-
-Create a descriptive branch: git checkout -b <branch_name>
-
-Implement your changes and commit: git commit -m '<commit_message>'
-
-Push to your branch: git push origin <project_name>/<location>
-
-Submit a pull request.
-
-## Contributors
-
-@Siffersari
-
-## Contact
-
-For questions or feedback, reach out at leewelkarani@gmail.com.
+React · TypeScript · react-intl · axios · React Testing Library · Jest
